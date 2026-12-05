@@ -248,6 +248,10 @@ export const NodeCard = memo(function NodeCard({ node, price, remarks, rates, pr
   const showTf = node.sysConfig?.show_tf !== false
   const offline = !node.online && deployed(node)
   const status = statusOf(node)
+  const monthPct = node.traffic_limit > 0 ? percent(monthUsage(node), node.traffic_limit) : null
+  const monthFilled = monthPct === null ? 0 : Math.min(100, Math.max(0, monthPct))
+  const monthHot = monthPct !== null && monthPct >= 90
+  const monthWarned = !monthHot && monthPct !== null && monthPct >= TRAFFIC_WARN
 
   return (
     <Card
@@ -325,7 +329,31 @@ export const NodeCard = memo(function NodeCard({ node, price, remarks, rates, pr
             )}
           </div>
 
-          <div className="grid grid-cols-2 gap-x-4 gap-y-2 border-t pt-4 text-xs">
+          <div className="border-t pt-3">
+            <div className="flex items-center justify-between gap-3 text-xs">
+              <span className="text-muted-foreground">{t("本月流量")}</span>
+              <span className="tnum inline-flex items-center gap-3">
+                <span className="inline-flex items-center gap-1">
+                  <InIcon className="size-3 text-muted-foreground" />
+                  {bytes(node.month_rx)}
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <OutIcon className="size-3 text-muted-foreground" />
+                  {bytes(node.month_tx)}
+                </span>
+              </span>
+            </div>
+            {node.traffic_limit > 0 && (
+              <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted">
+                <div
+                  className={cn("h-full w-full rounded-full transition-transform duration-500", monthHot ? "bg-hot" : monthWarned ? "bg-warn" : "bg-foreground")}
+                  style={{ transform: `translateX(${monthFilled - 100}%)` }}
+                />
+              </div>
+            )}
+          </div>
+
+          <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
             <span className="tnum inline-flex items-center gap-1.5">
               <InIcon className="size-3 text-muted-foreground" />
               {m ? rate(m.net_rx) : "—"}
