@@ -258,7 +258,7 @@ export const NodeCard = memo(function NodeCard({ node, price, remarks, rates, pr
       onClick={() => onOpen(node.id)}
       data-node={node.id}
       className={cn(
-        "@container min-w-0 cursor-pointer flex-col p-4 transition-colors outline-none hover:border-ring focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
+        "@container flex h-full min-w-0 cursor-pointer flex-col p-4 transition-colors outline-none hover:border-ring focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
         "[content-visibility:auto] [contain-intrinsic-block-size:auto_330px]",
         offline ? "border-hot/40 bg-(--offline-card) [--offline-card:color-mix(in_srgb,var(--hot)_5%,var(--card))]" : "bg-card",
       )}
@@ -331,14 +331,14 @@ export const NodeCard = memo(function NodeCard({ node, price, remarks, rates, pr
 
           <div className="border-t pt-3">
             <div className="flex items-center justify-between gap-3 text-xs">
-              <span className="text-muted-foreground">{t("本月流量")}</span>
-              <span className="tnum inline-flex items-center gap-3">
-                <span className="inline-flex items-center gap-1">
-                  <InIcon className="size-3 text-muted-foreground" />
+              <span className="shrink-0 text-muted-foreground">{t("本月流量")}</span>
+              <span className="tnum inline-flex shrink-0 items-center gap-3">
+                <span className="inline-flex min-w-[4.5rem] items-center justify-end gap-1 whitespace-nowrap">
+                  <InIcon className="size-3 shrink-0 text-muted-foreground" />
                   {bytes(node.month_rx)}
                 </span>
-                <span className="inline-flex items-center gap-1">
-                  <OutIcon className="size-3 text-muted-foreground" />
+                <span className="inline-flex min-w-[4.5rem] items-center justify-end gap-1 whitespace-nowrap">
+                  <OutIcon className="size-3 shrink-0 text-muted-foreground" />
                   {bytes(node.month_tx)}
                 </span>
               </span>
@@ -354,25 +354,27 @@ export const NodeCard = memo(function NodeCard({ node, price, remarks, rates, pr
           </div>
 
           <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
-            <span className="tnum inline-flex items-center gap-1.5">
-              <InIcon className="size-3 text-muted-foreground" />
+            <span className="tnum inline-flex min-w-0 items-center gap-1.5 whitespace-nowrap">
+              <InIcon className="size-3 shrink-0 text-muted-foreground" />
               {m ? rate(m.net_rx) : "—"}
             </span>
-            <span className="tnum inline-flex items-center gap-1.5">
-              <OutIcon className="size-3 text-muted-foreground" />
+            <span className="tnum inline-flex min-w-0 items-center gap-1.5 whitespace-nowrap">
+              <OutIcon className="size-3 shrink-0 text-muted-foreground" />
               {m ? rate(m.net_tx) : "—"}
             </span>
-            <span className="tnum inline-flex items-center gap-1.5 text-muted-foreground">
-              <InIcon className="size-3" />
+            <span className="tnum inline-flex min-w-0 items-center gap-1.5 whitespace-nowrap text-muted-foreground">
+              <InIcon className="size-3 shrink-0" />
               {t("累计")} {bytes(node.total_rx)}
             </span>
-            <span className="tnum inline-flex items-center gap-1.5 text-muted-foreground">
-              <OutIcon className="size-3" />
+            <span className="tnum inline-flex min-w-0 items-center gap-1.5 whitespace-nowrap text-muted-foreground">
+              <OutIcon className="size-3 shrink-0" />
               {t("累计")} {bytes(node.total_tx)}
             </span>
           </div>
           {node.unlock && <UnlockStrip info={node.unlock} className="mt-2.5" />}
-          <CardPing node={node} onOpen={onOpen} />
+          <div className="mt-auto">
+            <CardPing node={node} onOpen={onOpen} />
+          </div>
           </div>
           {offline && <OfflineVeil node={node} />}
           </div>
